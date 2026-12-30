@@ -2,9 +2,9 @@
 
 > **Companion repository** · [Official Microsoft repository](https://github.com/microsoft/mechanisms_matter)
 >
-> Microsoft maintains the official release of the experiment code and baseline models. Licensing constraints limit which third-party model implementations can be distributed there. We maintain this repository separately to prepare those additional implementations for release.
+> The official repository contains the experiment code and baseline models. Licensing constraints limit which third-party model implementations Microsoft can distribute there. This independently maintained copy includes the additional implementations used in the paper.
 >
-> CPA, GEARS, STATE, and scLDM implementations are still pending. See [Models](#models) for the original projects.
+> See [Models](#models) for the code, upstream projects, and license notices.
 
 This repository contains the code to replicate experiments in our paper [Mechanisms Matter: Transportability of Cellular Perturbation Effects](https://www.biorxiv.org/content/10.64898/2026.05.08.723625v2), accepted at the 2026 Workshop on Generative and Agentic AI for Biology (ICML 2026). The project studies when perturbation effects can be transported across biological contexts using causal simulations, real Perturb-seq datasets, simple baselines, deep learning models, and diversity-aware evaluation metrics.
 
@@ -74,11 +74,13 @@ The [`ContextSplitter`](transportability/src/perturbations/analyses/context.py) 
 | linearPCA | Included |
 | Context-linearPCA | Included |
 | scVI | Included |
-| CPA | [CPA](https://github.com/theislab/cpa) |
-| GEARS | [GEARS](https://github.com/snap-stanford/GEARS) |
-| STATE | [STATE](https://github.com/ArcInstitute/state)  |
-| STATE-Geneformer | [STATE](https://github.com/ArcInstitute/state) + [Geneformer](https://huggingface.co/ctheodoris/Geneformer) |
-| scLDM | [scLDM](https://github.com/czi-ai/scldm) |
+| [CPA](transportability/src/perturbations/models/cpa/) | [PerturBench](https://github.com/altoslabs/perturbench) and [CPA](https://github.com/theislab/cpa) |
+| [GEARS](transportability/src/perturbations/models/gears/) | [GEARS](https://github.com/snap-stanford/GEARS) |
+| [STATE](transportability/src/perturbations/models/state_gene/) | [STATE](https://github.com/ArcInstitute/state) |
+| [STATE-Geneformer](transportability/src/perturbations/models/state_gene/) | [STATE](https://github.com/ArcInstitute/state) + [Geneformer](https://huggingface.co/ctheodoris/Geneformer) |
+| [scLDM](transportability/src/perturbations/models/scldm/) | [scLDM](https://github.com/czi-ai/scldm) |
+
+The model directories include upstream license notices for [PerturBench](transportability/src/perturbations/models/cpa/UPSTREAM_LICENSE.txt), [CPA](transportability/src/perturbations/models/cpa/CPA_LICENSE.txt), [GEARS](transportability/src/perturbations/models/gears/UPSTREAM_LICENSE.txt), [STATE](transportability/src/perturbations/models/state_gene/UPSTREAM_LICENSE.txt), and [scLDM](transportability/src/perturbations/models/scldm/UPSTREAM_LICENSE.txt). Review these notices before reusing or redistributing the code.
 
 STATE (Geneformer) uses [Geneformer](https://huggingface.co/ctheodoris/Geneformer) cell embeddings as the basal cell state. See [`geneformer_env/`](transportability/geneformer_env/) for extraction setup.
 
@@ -114,8 +116,7 @@ environment. See
 [environment setup](docs/environments.md) for the main package, the isolated
 Geneformer environment, and validation instructions.
 
-CPA, GEARS, STATE, and scLDM require additional model implementations that are
-not included in this repository.
+The benchmark uses the bundled [STATE implementation](transportability/src/perturbations/models/state_gene/). The separate [state.py wrapper](transportability/src/perturbations/models/state.py) requires the upstream [STATE package](https://github.com/ArcInstitute/state), which is outside the locked environment.
 
 ## Example Runs
 

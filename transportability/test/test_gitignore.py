@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 
 REPOSITORY_ROOT = Path(__file__).parents[2]
-IGNORED_MODEL_PATHS = (
+MODEL_PATHS = (
     "transportability/src/perturbations/models/cpa/cpa.py",
     "transportability/src/perturbations/models/gears/gears.py",
     "transportability/src/perturbations/models/scldm/models.py",
@@ -13,12 +13,13 @@ IGNORED_MODEL_PATHS = (
 )
 
 
-@pytest.mark.parametrize("model_path", IGNORED_MODEL_PATHS)
-def test_third_party_model_is_gitignored(model_path: str) -> None:
+@pytest.mark.parametrize("model_path", MODEL_PATHS)
+def test_model_source_is_included(model_path: str) -> None:
     result = subprocess.run(
         ["git", "check-ignore", "--quiet", "--no-index", "--", model_path],
         cwd=REPOSITORY_ROOT,
         check=False,
     )
 
-    assert result.returncode == 0, f"Expected {model_path} to be ignored by Git"
+    assert result.returncode == 1, f"Git should allow {model_path}"
+    assert (REPOSITORY_ROOT / model_path).is_file()
