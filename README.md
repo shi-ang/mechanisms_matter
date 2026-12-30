@@ -1,6 +1,10 @@
 # Mechanisms Matter: Transportability of Cellular Perturbation Effects
 
-[![Code analysis](https://github.com/microsoft/mechanisms_matter/actions/workflows/code-analysis.yml/badge.svg)](https://github.com/microsoft/mechanisms_matter/actions/workflows/code-analysis.yml)
+> **Companion repository** · [Official Microsoft repository](https://github.com/microsoft/mechanisms_matter)
+>
+> Microsoft maintains the official release of the experiment code and baseline models. Licensing constraints limit which third-party model implementations can be distributed there. We maintain this repository separately to prepare those additional implementations for release.
+>
+> CPA, GEARS, STATE, and scLDM implementations are still pending. See [Models](#models) for the original projects.
 
 This repository contains the code to replicate experiments in our paper [Mechanisms Matter: Transportability of Cellular Perturbation Effects](https://www.biorxiv.org/content/10.64898/2026.05.08.723625v2), accepted at the 2026 Workshop on Generative and Agentic AI for Biology (ICML 2026). The project studies when perturbation effects can be transported across biological contexts using causal simulations, real Perturb-seq datasets, simple baselines, deep learning models, and diversity-aware evaluation metrics.
 
@@ -211,7 +215,7 @@ Transportability conclusions are conditioned on the causal assumptions and datas
 
 The code in this repository is provided for research use only. It is not intended for use in clinical decision-making or for any other clinical use, and performance for clinical use has not been established. You bear sole responsibility for any use of this code, including incorporation into any product intended for clinical use.
 
-## Contributing
+## Contributing to the official Microsoft repository
 
 This project welcomes contributions and suggestions. Most contributions require you to agree to a Contributor License Agreement (CLA) declaring that you have the right to, and actually do, grant us the rights to use your contribution. For details, visit https://cla.opensource.microsoft.com.
 
